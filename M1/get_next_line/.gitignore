@@ -1,9 +1,0 @@
-*.Identifier
-*.out
-*.gch
-*.swp
-*./a.out
-tester/
-.vscode/
-gnl_tester/
-trip/
