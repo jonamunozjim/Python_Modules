@@ -67,7 +67,7 @@ class Tree(Plant):
         print(f"{self.height}cm long and {self.trunk_diameter}cm wide\n")
 
     def show(self) -> None:
-        super().show(self)
+        super().show()
         print(f"Trunk diameter: {self.trunk_diameter}cm")
 
 class Vegetable(Plant):
@@ -80,10 +80,15 @@ class Vegetable(Plant):
         nutritional_value: int = 0
         ) -> None:
         super().__init(name, height, days)
+        self.nutritional_value = nutritional_value
         self.harvest_season = harvest_season
+        def show(self) -> None:
+            super().show()
+            nutritional_value += 1
+
 
     def show(self) -> None:
-        super().show(self)
+        super().show()
         print(f"Harvest season: {self.harvest_season}")
         print(f"Nutritional value: {self.nutritional_value}")
 
