@@ -32,30 +32,63 @@ class Plant():
         return self._days
 
 class Flower(Plant):
-    def __init__(self, name: str, height: float = 0.0, days: int = 0, color: str) -> None:
+    def __init__(
+        self, 
+        name: str, 
+        color: str, 
+        height: float = 0.0, 
+        days: int = 0,
+        bloom: bool = 0,
+        ) -> None:
         super().__init__(name, height, days)
         self.color = color
 
+    def bloom(self):
+        print("Rose is blooming beautifully!\n")
+    
+    def show(self):
+        print("=== Flower")
+        super().show(self)
+        print(f"Color: {self.color}")
+    
 class Tree(Plant):
-    def __init__(self, trunk_diameter: float) -> None:
+    def __init__(
+        self,
+        name: str,
+        height: float = 0.0,
+        days: int = 0,
+        trunk_diameter: float = 0.0,
+        ) -> None:
+        super().__init__(name, height, days)
         self.trunk_diameter = trunk_diameter
 
+    def shade(self) -> None:
+        print(f"Tree {self.name} now produces a shade of", end="")
+        print(f"{self.height}cm long and {self.trunk_diameter}cm wide\n")
+
+    def show(self) -> None:
+        super().show(self)
+        print(f"Trunk diameter: {self.trunk_diameter}cm")
+
 class Vegetable(Plant):
-    def __init__(self, harvest_season: str, nutritional_value: int)
+    def __init__(
+        self, 
+        name: str, 
+        harvest_season: str, 
+        height: float = 0.0, 
+        days: int = 0,
+        nutritional_value: int = 0
+        ) -> None:
+        super().__init(name, height, days)
         self.harvest_season = harvest_season
+
+    def show(self) -> None:
+        super().show(self)
+        print(f"Harvest season: {self.harvest_season}")
+        print(f"Nutritional value: {self.nutritional_value}")
 
 if __name__ == "__main__":
     plant1 = Plant("Rose", 15, 10)
     print("=== Garden Security System ===")
     print("Plant created: ", end="")
-    plant1.show()
-    print("")
-    plant1.set_height(25)
-    print(f"Height updated: {plant1.get_height()}cm")
-    plant1.set_age(30)
-    print(f"Age updated: {plant1.get_age()} days")
-    print("")
-    plant1.set_height(-5)
-    plant1.set_age(-20)
-    print("\nCurrent state: ", end="")
     plant1.show()
