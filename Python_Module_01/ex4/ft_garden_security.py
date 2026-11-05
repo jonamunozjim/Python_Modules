@@ -9,7 +9,8 @@ class Plant():
         print(f"{self._name}: {self._height:.1f}cm, {self._days} days old")
 
     def grow(self) -> None:
-        self._height = self._height + 0.8
+        self._height += 0.8
+        self._days += 1
 
     def set_age(self, days: int = 0) -> None:
         if days < 0:
