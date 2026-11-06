@@ -49,10 +49,7 @@ class Flower(Plant):
         self.color = color
 
     def bloom(self) -> None:
-        if not self.is_bloom:
-            print("[asking the rose to bloom]")
-            self.is_bloom = True
-            print(f"{self._name} is blooming beautifully!\n")
+        self.is_bloom = True
 
     def show(self) -> None:
         super().show()
@@ -75,7 +72,7 @@ class Tree(Plant):
         self.trunk_diameter = trunk_diameter
 
     def produce_shade(self) -> None:
-        print("[asking the oak to produce shade]")
+        print(f"[asking the {self._name.casefold()} to produce shade]")
         print(f"Tree {self._name} now produces a shade of ", end="")
         print(f"{self._height:.1f}cm long and", end="")
         print(f"{self.trunk_diameter:.1f}cm wide.\n")
@@ -118,6 +115,7 @@ if __name__ == "__main__":
     print("=== Garden Plant Types ===")
     print("=== Flower")
     plant1.show()
+    print(f"[asking the {plant1._name.casefold()} to bloom]")
     plant1.bloom()
     plant1.show()
     print("=== Tree")
