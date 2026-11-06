@@ -125,7 +125,7 @@ if __name__ == "__main__":
     plant2.produce_shade()
     print("=== Vegetable")
     plant3.show()
-    print("[make tomato grow and age for 20 days]")
+    print(f"[make {plant3._name.casefold()} grow and age for 20 days]")
     for i in range(20):
         plant3.age()
         plant3.grow()
