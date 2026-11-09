@@ -6,17 +6,15 @@ def input_temperature(temp_str: str) -> int:
 
 def test_temperature() -> None:
     try:
-        input_data = 25
-        print(f"Input data is '{input_data}'")
-        print(f"Temperature is now {input_temperature(input_data)}°C\n")
+        print("Input data is '25'")
+        print(f"Temperature is now {input_temperature("25")}°C\n")
 
     except ValueError as error:
         print(f"Caught input_temperature error: {error}\n")
 
     try:
-        input_data = "abc"
-        print(f"Input data is '{input_data}'")
-        print(f"Temperature is now {input_temperature(input_data)}°C\n")
+        print("Input data is 'abc'")
+        print(f"Temperature is now {input_temperature("abc")}°C\n")
 
     except ValueError as error:
         print(f"Caught input_temperature error: {error}\n")
