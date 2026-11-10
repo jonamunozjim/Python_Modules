@@ -13,28 +13,28 @@ def test_temperature() -> None:
     print("=== Garden Temperature Checker ===\n")
     try:
         print("Input data is '25'")
-        print(f"Temperature is now {input_temperature("25")}°C\n")
+        print(f"Temperature is now {input_temperature('25')}°C\n")
 
     except ValueError as error:
         print(f"Caught input_temperature error: {error}\n")
 
     try:
         print("Input data is 'abc'")
-        print(f"Temperature is now {input_temperature("abc")}°C\n")
+        print(f"Temperature is now {input_temperature('abc')}°C\n")
 
     except ValueError as error:
         print(f"Caught input_temperature error: {error}\n")
 
     try:
         print("Input data is '100'")
-        print(f"Temperature is now {input_temperature("100")}°C\n")
+        print(f"Temperature is now {input_temperature('100')}°C\n")
 
     except ValueError as error:
         print(f"Caught input_temperature error: {error}\n")
 
     try:
         print("Input data is '-50'")
-        print(f"Temperature is now {input_temperature("-50")}°C\n")
+        print(f"Temperature is now {input_temperature('-50')}°C\n")
 
     except ValueError as error:
         print(f"Caught input_temperature error: {error}\n")
