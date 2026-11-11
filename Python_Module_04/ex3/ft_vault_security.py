@@ -21,17 +21,17 @@ if __name__ == "__main__":
 
     # READ NON EXISTING FILE
     print("\nUsing 'secure_archive' to read from a nonexistent file:")
-    print(f"{secure_archive("/not/existing/file", "r")}")
+    print(f"{secure_archive('/not/existing/file', 'r')}")
 
     # READ INACCESSIBLE FILE
     print("\nUsing 'secure_archive' to read from a inaccessible file:")
-    print(f"{secure_archive("/etc/master.passwd", "r")}")
+    print(f"{secure_archive('/etc/master.passwd', 'r')}")
 
     # READ EXISTING FILE
     print("\nUsing 'secure_archive' to read from a regular file:")
-    sec_out = secure_archive("ancient_fragment.txt", "r")
+    sec_out = secure_archive('ancient_fragment.txt', 'r')
     print(f"{sec_out}")
 
     # WRITE TO A NEW FILE
     print("\nUsing 'secure_archive' to write previous content to a new file:")
-    print(f"{secure_archive("new_file.txt", "w", sec_out[1])}")
+    print(f"{secure_archive('new_file.txt', 'w', sec_out[1])}")
