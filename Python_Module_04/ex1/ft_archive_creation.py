@@ -38,7 +38,7 @@ def main() -> None:
         new_file: typing.IO[str] = open(new_path, "w")
         new_file.write(content)
         new_file.close()
-        print(f"Data saved in file '{new_path}'")
+        print(f"Data saved in file '{new_path}'.")
 
 
 if __name__ == "__main__":
