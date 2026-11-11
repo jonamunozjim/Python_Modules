@@ -34,24 +34,27 @@ if __name__ == "__main__":
     print(f"{sum(inventory.values())}")
 
     if len(inventory) > 0:
-        max_value = max(inventory.values())
-        min_value = min(inventory.values())
+        max_key = list(inventory.keys())[0]
+        min_key = list(inventory.keys())[0]
+        max_value = list(inventory.values())[0]
+        min_value = list(inventory.values())[0]
 
-        for key, value in inventory.items():
+        for key in inventory.keys():
+            value = inventory[key]
             print(f"Item {key} represent ", end="")
             print(f"{value * 100 / sum(inventory.values()):.1f}%")
 
-        for key, value in inventory.items():
-            if value == max_value:
+        for key in inventory.keys():
+            value = inventory[key]
+            if value > max_value:
                 max_key = key
                 max_value = value
-                break
 
-        for key, value in inventory.items():
-            if value == min_value:
+        for key in inventory.keys():
+            value = inventory[key]
+            if value < min_value:
                 min_key = key
                 min_value = value
-                break
 
         print(f"Item most abundant: {max_key} ", end="")
         print(f"with quantity {max_value}")

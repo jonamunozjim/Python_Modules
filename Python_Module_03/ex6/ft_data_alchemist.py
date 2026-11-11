@@ -9,9 +9,12 @@ if __name__ == "__main__":
     capitalized_init = [name for name in players_init
                         if name == name.capitalize()]
     score_dict = {name: random.randint(0, 1000) for name in new_players}
-    score_avg = sum(score_dict.values())/len(score_dict)
-    high_dict = {key: value for key, value in score_dict.items()
-                 if value > score_avg}
+    score_sum = 0
+    for name in score_dict:
+        score_sum += score_dict[name]
+    score_avg = score_sum/len(score_dict)
+    high_dict = {key: score_dict[key] for key in score_dict
+                 if score_dict[key] > score_avg}
 
     print("=== Game Data Alchemist ===\n")
     print(f"Initial list of players: {players_init}")
