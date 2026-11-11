@@ -6,17 +6,19 @@ if __name__ == "__main__":
     total_players = 0
     scores = []
     print("=== Player Score Analytics ===")
-    for i in range(1, ac):
+    i = 1
+    while i < ac:
         try:
             scores.append(int(sys.argv[i]))
             total_players += 1
         except ValueError:
             print(f"Invalid parameter: '{sys.argv[i]}'")
+        i += 1
     if total_players > 0:
         print(f"Scores processed: {scores}")
         print(f"Total players: {total_players}")
         print(f"Total score: {sum(scores)}")
-        print(f"Average score: {sum(scores)/total_players}")
+        print(f"Average score: {sum(scores)/total_players:.1f}")
         print(f"High score: {max(scores)}")
         print(f"Low score: {min(scores)}")
         print(f"Score range: {max(scores) - min(scores)}")

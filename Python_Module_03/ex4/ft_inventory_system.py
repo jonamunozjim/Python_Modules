@@ -23,34 +23,39 @@ if __name__ == "__main__":
     print("=== Inventory System Analysis ===")
     inventory: dict[str, int] = {}
     ac = len(sys.argv)
-    for i in range(1, ac):
+    i = 1
+    while i < ac:
         fill_inventory(inventory, sys.argv[i])
+        i += 1
     print(f"Got inventory: {inventory}")
     all_items = inventory.keys()
     print(f"Item list: {list(inventory.keys())}")
     print(f"Total quantity of the {len(inventory)} items: ", end="")
     print(f"{sum(inventory.values())}")
-    max_value = max(inventory.values())
-    min_value = min(inventory.values())
-    for key, value in inventory.items():
-        print(f"Item {key} represent ", end="")
-        print(f"{value * 100 / sum(inventory.values()):.1f}%")
 
-    for key, value in inventory.items():
-        if value == max_value:
-            max_key = key
-            max_value = value
-            break
+    if len(inventory) > 0:
+        max_value = max(inventory.values())
+        min_value = min(inventory.values())
 
-    for key, value in inventory.items():
-        if value == min_value:
-            min_key = key
-            min_value = value
-            break
+        for key, value in inventory.items():
+            print(f"Item {key} represent ", end="")
+            print(f"{value * 100 / sum(inventory.values()):.1f}%")
 
-    print(f"Item most abundant: {max_key} ", end="")
-    print(f"with quantity {max_value}")
-    print(f"Item least abundant: {min_key} ", end="")
-    print(f"with quantity {min_value}")
+        for key, value in inventory.items():
+            if value == max_value:
+                max_key = key
+                max_value = value
+                break
+
+        for key, value in inventory.items():
+            if value == min_value:
+                min_key = key
+                min_value = value
+                break
+
+        print(f"Item most abundant: {max_key} ", end="")
+        print(f"with quantity {max_value}")
+        print(f"Item least abundant: {min_key} ", end="")
+        print(f"with quantity {min_value}")
     fill_inventory(inventory, "magic_item:1")
     print(f"Updated inventory: {inventory}")

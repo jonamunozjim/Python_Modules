@@ -20,7 +20,7 @@ def get_player_pos() -> tuple[float, float, float]:
             if len(pos) != 3:
                 raise TypeError("Invalid Syntax")
             float_pos = [0.0, 0.0, 0.0]
-            for i in range(0, 3):
+            for i in (0, 1, 2):
                 float_pos[i] = float(pos[i])
             valid_data = True
         except TypeError as error:

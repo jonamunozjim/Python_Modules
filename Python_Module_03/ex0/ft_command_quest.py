@@ -11,8 +11,10 @@ if __name__ == "__main__":
 
     else:
         print(f"Arguments received: {ac - 1}")
-        for i in range(1, ac):
+        i = 1
+        while i < ac:
             print(f"Argument {i}: ", end="")
             print(f"{sys.argv[i]}")
+            i += 1
 
     print(f"Total arguments: {ac}")
