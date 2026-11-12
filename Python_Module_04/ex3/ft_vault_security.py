@@ -23,9 +23,11 @@ if __name__ == "__main__":
     print("\nUsing 'secure_archive' to read from a nonexistent file:")
     print(f"{secure_archive('/not/existing/file', 'r')}")
 
-    # READ INACCESSIBLE FILE
+    # READ INACCESSIBLE FILE.
+    # ex suggest /etc/master.passwd. It doesn't exist in Ubuntu.
+    # I use /etc/shadow to have the same effect of innaccessible file
     print("\nUsing 'secure_archive' to read from a inaccessible file:")
-    print(f"{secure_archive('/etc/master.passwd', 'r')}")
+    print(f"{secure_archive('/etc/shadow', 'r')}")
 
     # READ EXISTING FILE
     print("\nUsing 'secure_archive' to read from a regular file:")

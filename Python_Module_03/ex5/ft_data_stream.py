@@ -24,9 +24,9 @@ if __name__ == "__main__":
         data = next(gen_event())
         print(f"Event {i}: Player {data[0]} did action {data[1]}")
 
-    print(f"Built list of 10 events: {gen_lst}")
     for i in range(0, 10):
         gen_lst.append(next(gen_event()))
+    print(f"Built list of 10 events: {gen_lst}")
 
     for rnd_item in consume_events(gen_lst):
         print(f"Go event from list: {rnd_item}")

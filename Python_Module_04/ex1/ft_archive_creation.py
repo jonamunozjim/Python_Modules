@@ -28,7 +28,7 @@ def main() -> None:
     content = content.replace("\n", "#\n")
     if not content.endswith("#\n"):
         content += "#\n"
-    print(f"---\n\n{content}\n\n---")
+    print(f"---\n\n{content}\n---")
     # ASK USER TO SAVE FILE
     new_path = input("Enter new file name (or empty): ")
     if len(new_path) == 0:
