@@ -1,3 +1,4 @@
 *.Identifier
 *.swap
 main.py
+lab_env/
