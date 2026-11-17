@@ -1,0 +1,13 @@
+from .light_validator import validate_ingredients
+
+
+def light_spell_allowed_ingredients() -> list[str]:
+    return ["earth", "air", "fire", "water"]
+
+
+def light_spell_record(spell_name: str, ingredients: str) -> str:
+    if validate_ingredients(ingredients):
+        output = f"Spell recorded: {spell_name} ({ingredients}- VALID)"
+    else:
+        output = f"Spell rejected: {spell_name} ({ingredients}- INVALID)"
+    return output
