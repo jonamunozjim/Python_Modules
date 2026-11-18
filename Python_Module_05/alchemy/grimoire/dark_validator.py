@@ -1,3 +1,4 @@
+# FROM outside will create a circular error as requested by the subject.
 from .dark_spellbook import dark_spell_allowed_ingredients
 
 
