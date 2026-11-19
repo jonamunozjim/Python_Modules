@@ -12,7 +12,7 @@ def main() -> None:
               " - Data manipulation ready")
     except ModuleNotFoundError as error_msg:
         error = True
-        print(f"[NO OK] panda: {error_msg}")
+        print(f"[NO OK] pandas: {error_msg}")
 
     try:
         print(f"[OK] numpy ({importlib.import_module('numpy').__version__})"
