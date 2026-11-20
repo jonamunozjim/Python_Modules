@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 import os
 import sys
+from dotenv import load_dotenv
 
-try:
-    from dotenv import load_dotenv
-except ModuleNotFoundError:
-    print("ERROR: python-dotenv not installed. "
-          "Run: pip install -r ex1/requirements.txt")
-    sys.exit(1)
+# try:
+#    from dotenv import load_dotenv
+# except ModuleNotFoundError:
+#     print("ERROR: python-dotenv not installed. "
+#           "Run: pip install -r ex1/requirements.txt")
+#     sys.exit(1)
 
 
 if __name__ == "__main__":
