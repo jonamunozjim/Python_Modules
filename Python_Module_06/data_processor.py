@@ -3,25 +3,77 @@ import typing
 
 
 class DataProcessor(ABC):
+    def __init__(self) -> None:
+        self._data: list[str] = []
+        self._count: int = 0
+
     @abstractmethod
     def validate(self, data: Any) -> bool:
         pass
 
     @abstractmethod
     def ingest(self, data: Any) -> None:
-        pass 
+        self.validate(data)
+
 
     def output(self) -> tuple[int, str]:
-        return ingest(data)
+        tmp = self._count
+        self._count += 1
+        out_data = self._data.pop(0)
+        return (tmp, out_data,)
+
 
 class NumericProcessor(DataProcessor):
-    pass
+    def validate(self, data: Any) -> bool:
+        if isinstance(data, (int, float)) and not isinstance(data, bool):
+            return True
+        elif isinstance(data, list):
+            for item in data:
+                if not (
+                    isinstance(item, (int, float))
+                    and not isinstance(item, bool)):
+                    return False
+            return True
+        else:
+            return False
 
+    def ingest(self, data: Any) -> None:
+        if not self.validate(data):
+            raise ValueError("Invalid Data") #CONTENT TO BE MODIFIED
+        if isinstance(data, list):
+            for item in data:
+                self._data.append(str(item))
+        else:
+            self._data.append(str(data))
+                
 
 class TextProcessor(DataProcessor):
-    pass
+    def validate(self, data: Any) -> bool:
+        if isinstance(data, str):
+            return True
+        elif isinstance(data, list):
+            for item in data:
+                if not isinstance(item, str):
+                    return False
+            return True
+        else:
+            return False
+
+    def ingest(self, data: Any) -> None:
+        if not self.validate(data):
+            raise ValueError("Invalid Data") #CONTENT TO BE MODIFIED
+        if isinstance(data, list):
+            for item in data:
+                self._data.append(item)
+        else:
+            self._data.append(data)
+
 
 
 class LogProcessor(DataProcessor):
+    def validate(self, data: Any) -> bool:
+        if isinstance(data, dict):
+            
+
     pass
 
