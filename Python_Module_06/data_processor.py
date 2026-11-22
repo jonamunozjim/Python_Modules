@@ -120,7 +120,7 @@ if __name__ == "__main__":
         print(f"Numeric value {i}: {num_proc.output()[1]}")
 
     # TEST TEXTPROCESSOR
-    print("Testing Text Processor...")
+    print("\nTesting Text Processor...")
     print("Trying to validate input '42': "
           f"{TextProcessor().validate(42)}")
     print("Processing data: ['Hello, 'Nexus', 'World']")
@@ -128,3 +128,19 @@ if __name__ == "__main__":
     text_proc.ingest(["Hello", "Nexus", "World"])
     print("Extracting 1 value:\n"
           f"Text value 0: {text_proc.output()[1]}")
+
+    # TEST LOG PROCESSOR
+    print("\nTesting Log Processor...")
+    print("Trying to validate input 'Hello': "
+          f"{LogProcessor().validate('Hello')}")
+    print("Processing data: [{'log_level': 'NOTICE', 'log_message':" 
+          " 'Connection to server'}, {'log_level': 'ERROR', "
+          "'log_message': 'Unauthorized access!!'}] ")
+    log_proc = LogProcessor()
+    log_proc.ingest([{'log_level': 'NOTICE',
+                      'log_message': 'Connection to server'},
+                      {'log_level': 'ERROR',
+                       'log_message': 'Unauthorized access!!'}])
+    print("Extracting 2 values...")
+    log_tmp = log_proc.output()
+    print(f"Log entry 0: {log_tmp[1]}")
