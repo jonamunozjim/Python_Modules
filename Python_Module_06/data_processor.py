@@ -111,3 +111,10 @@ if __name__ == "__main__":
         NumericProcessor().ingest('foo')
     except ValueError as error:
         print(f"Got exception: {error}")
+
+    print("Procesing data: [1, 2, 3, 4]")
+    num_proc = NumericProcessor()
+    num_proc.ingest([1, 2, 3, 4, 5])
+    print("Extracting 3 values")
+    for i in (0, 1, 2):
+        print(f"Numeric value {i}: {num_proc.output()[1]}")
