@@ -61,7 +61,7 @@ class TextProcessor(DataProcessor):
 
     def ingest(self, data: Any) -> None:
         if not self.validate(data):
-            raise ValueError("Invalid Data")  # CONTENT TO BE MODIFIED
+            raise ValueError("Invalid Data")
         if isinstance(data, list):
             for item in data:
                 self._data.append(item)
@@ -89,12 +89,12 @@ class LogProcessor(DataProcessor):
 
     def ingest(self, data: dict[str, str] | list[dict[str, str]]) -> None:
         if not self.validate(data):
-            raise ValueError("Invalid data")  # Content to be modified
+            raise ValueError("Invalid data")
         if isinstance(data, dict):
-            self._data.append(str(data))
+            self._data.append(": ".join(data.values()))
         else:
             for item in data:
-                self._data.append(str(item))
+                self._data.append(": ".join(item.values()))
 
 
 if __name__ == "__main__":
@@ -133,14 +133,17 @@ if __name__ == "__main__":
     print("\nTesting Log Processor...")
     print("Trying to validate input 'Hello': "
           f"{LogProcessor().validate('Hello')}")
-    print("Processing data: [{'log_level': 'NOTICE', 'log_message':" 
+    print("Processing data: [{'log_level': 'NOTICE', 'log_message':"
           " 'Connection to server'}, {'log_level': 'ERROR', "
           "'log_message': 'Unauthorized access!!'}] ")
     log_proc = LogProcessor()
     log_proc.ingest([{'log_level': 'NOTICE',
                       'log_message': 'Connection to server'},
-                      {'log_level': 'ERROR',
-                       'log_message': 'Unauthorized access!!'}])
+                     {'log_level': 'ERROR',
+                      'log_message': 'Unauthorized access!!'}]
+                    )
     print("Extracting 2 values...")
     log_tmp = log_proc.output()
-    print(f"Log entry 0: {log_tmp[1]}")
+    print(f"Log entry {log_tmp[0]}: {log_tmp[1]}")
+    log_tmp = log_proc.output()
+    print(f"Log entry {log_tmp[0]}: {log_tmp[1]}")
