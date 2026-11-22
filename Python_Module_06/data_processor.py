@@ -123,7 +123,7 @@ if __name__ == "__main__":
     print("\nTesting Text Processor...")
     print("Trying to validate input '42': "
           f"{TextProcessor().validate(42)}")
-    print("Processing data: ['Hello, 'Nexus', 'World']")
+    print("Processing data: ['Hello', 'Nexus', 'World']")
     text_proc = TextProcessor()
     text_proc.ingest(["Hello", "Nexus", "World"])
     print("Extracting 1 value:\n"
