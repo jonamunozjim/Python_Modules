@@ -39,7 +39,7 @@ class NumericProcessor(DataProcessor):
 
     def ingest(self, data: Any) -> None:
         if not self.validate(data):
-            raise ValueError("Invalid Data")  # CONTENT TO BE MODIFIED
+            raise ValueError("Improper numeric data")
         if isinstance(data, list):
             for item in data:
                 self._data.append(str(item))
@@ -89,9 +89,25 @@ class LogProcessor(DataProcessor):
 
     def ingest(self, data: dict[str, str] | list[dict[str, str]]) -> None:
         if not self.validate(data):
-            raise ValueError("Invalid data")  # content to be modified
+            raise ValueError("Invalid data")  # Content to be modified
         if isinstance(data, dict):
             self._data.append(str(data))
         else:
             for item in data:
                 self._data.append(str(item))
+
+
+if __name__ == "__main__":
+    print("=== Code Nexus - Data Processor ===\n")
+
+    # TEST NUMERIC PROCESSOR
+    print("Testing Numeric Processor...")
+    print("Trying to validate input '42': "
+          f"{NumericProcessor().validate(42)}")
+    print("Trying to validate input 'Hello': "
+          f"{NumericProcessor().validate('Hello')}")
+    print("Test invalid ingestion of string 'foo' without prior validation: ")
+    try:
+        NumericProcessor().ingest('foo')
+    except ValueError as error:
+        print(f"Got exception: {error}")
