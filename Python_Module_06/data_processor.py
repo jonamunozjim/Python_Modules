@@ -1,5 +1,5 @@
 from abc import abstractmethod, ABC
-import typing
+from typing import Any
 
 
 class DataProcessor(ABC):
@@ -14,7 +14,6 @@ class DataProcessor(ABC):
     @abstractmethod
     def ingest(self, data: Any) -> None:
         self.validate(data)
-
 
     def output(self) -> tuple[int, str]:
         tmp = self._count
@@ -31,7 +30,8 @@ class NumericProcessor(DataProcessor):
             for item in data:
                 if not (
                     isinstance(item, (int, float))
-                    and not isinstance(item, bool)):
+                    and not isinstance(item, bool)
+                ):
                     return False
             return True
         else:
@@ -39,13 +39,13 @@ class NumericProcessor(DataProcessor):
 
     def ingest(self, data: Any) -> None:
         if not self.validate(data):
-            raise ValueError("Invalid Data") #CONTENT TO BE MODIFIED
+            raise ValueError("Invalid Data")  # CONTENT TO BE MODIFIED
         if isinstance(data, list):
             for item in data:
                 self._data.append(str(item))
         else:
             self._data.append(str(data))
-                
+
 
 class TextProcessor(DataProcessor):
     def validate(self, data: Any) -> bool:
@@ -61,7 +61,7 @@ class TextProcessor(DataProcessor):
 
     def ingest(self, data: Any) -> None:
         if not self.validate(data):
-            raise ValueError("Invalid Data") #CONTENT TO BE MODIFIED
+            raise ValueError("Invalid Data")  # CONTENT TO BE MODIFIED
         if isinstance(data, list):
             for item in data:
                 self._data.append(item)
@@ -69,11 +69,29 @@ class TextProcessor(DataProcessor):
             self._data.append(data)
 
 
-
 class LogProcessor(DataProcessor):
     def validate(self, data: Any) -> bool:
         if isinstance(data, dict):
-            
+            for key, value in data.items():
+                if not (isinstance(key, str) and isinstance(value, str)):
+                    return False
+            return True
+        elif isinstance(data, list):
+            for item in data:
+                if not (isinstance(item, dict)):
+                    return False
+                for key, value in item.items():
+                    if not (isinstance(key, str) and isinstance(value, str)):
+                        return False
+            return True
+        else:
+            return False
 
-    pass
-
+    def ingest(self, data: dict[str, str] | list[dict[str, str]]) -> None:
+        if not self.validate(data):
+            raise ValueError("Invalid data")  # content to be modified
+        if isinstance(data, dict):
+            self._data.append(str(data))
+        else:
+            for item in data:
+                self._data.append(str(item))
