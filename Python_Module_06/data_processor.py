@@ -118,3 +118,13 @@ if __name__ == "__main__":
     print("Extracting 3 values")
     for i in (0, 1, 2):
         print(f"Numeric value {i}: {num_proc.output()[1]}")
+
+    # TEST TEXTPROCESSOR
+    print("Testing Text Processor...")
+    print("Trying to validate input '42': "
+          f"{TextProcessor().validate(42)}")
+    print("Processing data: ['Hello, 'Nexus', 'World']")
+    text_proc = TextProcessor()
+    text_proc.ingest(["Hello", "Nexus", "World"])
+    print("Extracting 1 value:\n"
+          f"Text value 0: {text_proc.output()[1]}")
