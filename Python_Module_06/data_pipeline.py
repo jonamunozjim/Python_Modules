@@ -136,13 +136,70 @@ class DataStream:
                       f"remaining {remaining} on processor")
 
     def output_pipeline(self, nb: int, plugin: ExportPlugin) -> None:
-        lot: list[tuple[int, str]] = []
         for proc in self.proc_list:
+            lot: list[tuple[int, str]] = []
             i = 0
             while i < nb and proc._data:
                 lot.append(proc.output())
                 i += 1
-            print("CSV Output")
             plugin.process_output(lot)
 
 
+class CSVPlugin:
+    def process_output(self, data: list[tuple[int, str]]) -> None:
+        values_list: list[str] = []
+        print("CSV Output:")
+        for item in data:
+            values_list.append(item[1])
+        print(",".join(values_list))
+
+
+class JSONPlugin:
+    def process_output(self, data: list[tuple[int, str]]) -> None:
+        values_list: list[str] = []
+        for item in data:
+            values_list.append(f'"item_{item[0]}": "{item[1]}"')
+        print(f'JSON Output:\n{{{", ".join(values_list)}}}')
+
+
+if __name__ == "__main__":
+    print("=== Code Nexus - Data Pipeline ===\n"
+          "\nInitialize Data Stream...\n"
+          "\n== DataStream statistics ==")
+    proc = DataStream()
+    proc.print_processors_stats()
+    stream = ['Hello world', [3.14, -1, 2.71],
+              [{'log_level': 'WARNING',
+                'log_message': 'Telnet access! Use ssh instead'},
+               {'log_level': 'INFO', 'log_message': 'User wil is connected'}
+               ], 42, ['Hi', 'five']
+              ]
+    proc.register_processor(NumericProcessor())
+    proc.register_processor(TextProcessor())
+    proc.register_processor(LogProcessor())
+
+    print("\nRegistering Processors\n"
+          f"\nSend first batch of data on stream: {stream}")
+    proc.process_stream(stream)
+    print("\n== DataStream statistics ==")
+    proc.print_processors_stats()
+
+    print("\nSend 3 processed data from each processor to a CSV plugin:")
+    proc.output_pipeline(3, CSVPlugin())
+
+    print("\n== DataStream statistics ==")
+    proc.print_processors_stats()
+
+    stream = [21, ['I love AI', 'LLMs are wonderful', 'Stay healthy'],
+              [{'log_level': 'ERROR', 'log_message': '500 server crash'},
+               {'log_level': 'NOTICE', 'log_message':
+                'Certificate expires in 10 days'}],
+              [32, 42, 64, 84, 128, 168], 'World hello']
+    proc.process_stream(stream)
+    print(f"Send another batch of data: {stream}")
+    print("\n== DataStream statistics ==")
+    proc.print_processors_stats()
+    print("\nSend 5 processed data from each processor to a JSON plugin:")
+    proc.output_pipeline(5, JSONPlugin())
+    print("\n== DataStream statistics ==")
+    proc.print_processors_stats()
