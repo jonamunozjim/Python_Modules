@@ -37,7 +37,7 @@ class NumericProcessor(DataProcessor):
         else:
             return False
 
-    def ingest(self, data: Any) -> None:
+    def ingest(self, data: int | float | list[int | float]) -> None:
         if not self.validate(data):
             raise ValueError("Improper numeric data")
         if isinstance(data, list):
@@ -59,7 +59,7 @@ class TextProcessor(DataProcessor):
         else:
             return False
 
-    def ingest(self, data: Any) -> None:
+    def ingest(self, data: str | list[str]) -> None:
         if not self.validate(data):
             raise ValueError("Invalid Data")
         if isinstance(data, list):
@@ -106,13 +106,14 @@ if __name__ == "__main__":
           f"{NumericProcessor().validate(42)}")
     print("Trying to validate input 'Hello': "
           f"{NumericProcessor().validate('Hello')}")
-    print("Test invalid ingestion of string 'foo' without prior validation: ")
+    print("Test invalid ingestion of string 'foo' "
+          "without prior validation: ")
     try:
         NumericProcessor().ingest('foo')
     except ValueError as error:
         print(f"Got exception: {error}")
 
-    print("Procesing data: [1, 2, 3, 4]")
+    print("Processing data: [1, 2, 3, 4, 5]")
     num_proc = NumericProcessor()
     num_proc.ingest([1, 2, 3, 4, 5])
     print("Extracting 3 values")
