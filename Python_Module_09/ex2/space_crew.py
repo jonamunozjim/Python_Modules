@@ -112,7 +112,7 @@ def main() -> None:
           f"Crew size: {len(crew_list)}\n"
           f"Crew Members:")
     for member in mission.crew:
-        print(f"- {member.name} ({member.rank.value})- "
+        print(f"- {member.name} ({member.rank.value}) - "
               f"{member.specialization}")
 
     print("\n=========================================\n"
