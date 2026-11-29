@@ -4,7 +4,7 @@ from enum import Enum
 from typing import Self
 
 
-class RankEnum(str, Enum):
+class Rank(str, Enum):
     cadet = "cadet"
     officer = "officer"
     lieutenant = "lieutenant"
@@ -15,7 +15,7 @@ class RankEnum(str, Enum):
 class CrewMember(BaseModel):
     member_id: str = Field(min_length=3, max_length=10)
     name: str = Field(min_length=2, max_length=50)
-    rank: RankEnum
+    rank: Rank
     age: int = Field(ge=18, le=80)
     specialization: str = Field(min_length=3, max_length=30)
     years_experience: int = Field(ge=0, le=50)
@@ -64,7 +64,7 @@ def main() -> None:
         CrewMember(
             member_id="000",
             name="Sara Connor",
-            rank=RankEnum.commander,
+            rank=Rank.commander,
             age=38,
             specialization="Mission Command",
             years_experience=8,
@@ -73,7 +73,7 @@ def main() -> None:
         CrewMember(
             member_id="001",
             name="John Smith",
-            rank=RankEnum.lieutenant,
+            rank=Rank.lieutenant,
             age=42,
             specialization="Navigation",
             years_experience=6,
@@ -82,7 +82,7 @@ def main() -> None:
         CrewMember(
             member_id="002",
             name="Alice Johnson",
-            rank=RankEnum.officer,
+            rank=Rank.officer,
             age=26,
             specialization="Engineering",
             years_experience=7,
@@ -118,7 +118,7 @@ def main() -> None:
     print("\n=========================================\n"
           "Expected validation error:")
 
-    crew_list[0].rank = RankEnum.officer
+    crew_list[0].rank = Rank.officer
 
     try:
         mission = SpaceMission(
