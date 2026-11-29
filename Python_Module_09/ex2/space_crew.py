@@ -49,7 +49,7 @@ class SpaceMission(BaseModel):
             raise ValueError('Mission ID must start with "M"')
 
         if "commander" not in ranks and "captain" not in ranks:
-            raise ValueError('Must have at least one Commander '
+            raise ValueError('Mission must have at least one Commander '
                              'or Captain')
         if self.duration_days > 365 and experienced_crew/len(self.crew) < 0.5:
             raise ValueError('Long missions (> 365 days) need 50% '
@@ -110,7 +110,7 @@ def main() -> None:
           f"Duration: {mission.duration_days} days\n"
           f"Budget: ${mission.budget_millions}M\n"
           f"Crew size: {len(crew_list)}\n"
-          f"Crew Members:")
+          f"Crew members:")
     for member in mission.crew:
         print(f"- {member.name} ({member.rank.value}) - "
               f"{member.specialization}")
