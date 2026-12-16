@@ -16,14 +16,14 @@ This project has been created as part of the 42 curriculum by jmunoz-j.
 
 | Module | Title | Key Topics | Documentation |
 | :--- | :--- | :--- | :--- |
-| **00** | **Growing Code** | Python basics, functions, control flow, recursion, basic type hints | [growing-code/README.md](growing-code/README.md) |
-| **01** | **Code Cultivation** | Object-Oriented Programming (OOP), encapsulation, inheritance, `super()`, nested classes | [code-cultivation/README.md](code-cultivation/README.md) |
-| **02** | **Garden Guardian** | Exception handling (`try`/`except`/`finally`/`raise`), custom exception hierarchies | [garden-guardian/README.md](garden-guardian/README.md) |
-| **03** | **Data Quest** | Collections (`list`, `tuple`, `set`, `dict`), generators (`yield`), comprehensions | [data-quest/README.md](data-quest/README.md) |
-| **04** | **Data Archivist** | File operations (`open`, `read`, `write`), standard streams (`stdin`/`stdout`/`stderr`), `with` | [data-archivist/README.md](data-archivist/README.md) |
-| **05** | **The Codex** | Virtual environments (`venv`), `pip` & `Poetry`, `.env`, packages (`__init__.py`), imports | [the-codex/README.md](the-codex/README.md) |
-| **06** | **Code Nexus** | Abstract classes (`ABC`), `Protocol` (duck typing), Abstract Factory, capabilities, Strategy | [code-nexus/README.md](code-nexus/README.md) |
-| **07** | **Cosmic Data** | Pydantic v2 (`BaseModel`, `Field`, `@model_validator`), nested models & validation | [cosmic-data/README.md](cosmic-data/README.md) |
+| **00** | **Growing Code** | Python basics, functions, control flow, recursion, basic type hints | [Python_Module_00/README.md](Python_Module_00/README.md) |
+| **01** | **Code Cultivation** | Object-Oriented Programming (OOP), encapsulation, inheritance, `super()`, nested classes | [Python_Module_01/README.md](Python_Module_01/README.md) |
+| **02** | **Garden Guardian** | Exception handling (`try`/`except`/`finally`/`raise`), custom exception hierarchies | [Python_Module_02/README.md](Python_Module_02/README.md) |
+| **03** | **Data Quest** | Collections (`list`, `tuple`, `set`, `dict`), generators (`yield`), comprehensions | [Python_Module_03/README.md](Python_Module_03/README.md) |
+| **04** | **Data Archivist** | File operations (`open`, `read`, `write`), standard streams (`stdin`/`stdout`/`stderr`), `with` | [Python_Module_04/README.md](Python_Module_04/README.md) |
+| **05bis** | **The Codex** | Virtual environments (`venv`), `pip` & `Poetry`, `.env`, packages (`__init__.py`), imports | [Python_Module_05bis/README.md](Python_Module_05/README.md) |
+| **06bis** | **Code Nexus** | Abstract classes (`ABC`), `Protocol` (duck typing), Abstract Factory, capabilities, Strategy | [Python_Module_06bis/README.md](Python_Module_06/README.md) |
+| **09** | **Cosmic Data** | Pydantic v2 (`BaseModel`, `Field`, `@model_validator`), nested models & validation | [Python_Module_09/README.md](Python_Module_09/README.md) |
 
 ---
 
