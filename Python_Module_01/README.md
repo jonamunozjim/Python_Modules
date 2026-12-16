@@ -1,4 +1,4 @@
-*This project has been created as part of the 42 curriculum by jmunoz-j.*
+This project has been created as part of the 42 curriculum by jmunoz-j.
 
 <div align="right">
   <strong>Languages:</strong>
@@ -6,27 +6,53 @@
   <a href="README_es.md">Español</a>
 </div>
 
-# 🌱 Code Cultivation: Object-Oriented Garden Systems
+# Code Cultivation — Object-Oriented Garden Systems
 
-## 📖 Description
-This project focuses on building a comprehensive digital garden ecosystem to discover advanced Python concepts and manage community gardens through data-driven approaches.
+> **Summary:** Build a comprehensive digital garden ecosystem while discovering Python program structure and Object-Oriented Programming (OOP). Create tools to manage community gardens efficiently through data-driven approaches. *(Version 3.2)*
 
-## 🎯 Learning Objectives
-By completing this project, you will work on:
-* Understanding how Python programs are structured and executed.
-* Organizing data using an object-oriented approach.
-* Creating reusable code components and systems that can adapt.
-* Protecting data integrity and designing scalable software architectures.
+---
 
-## 📂 Exercises
-* **Exercise 0: Planting Your First Seed:** Introduction to basic Python program execution and the `if __name__ == "__main__":` pattern.
-* **Exercise 1: Garden Data Organizer:** Creation of the base `Plant` class with basic attributes (name, height, age) and a `show()` method.
-* **Exercise 2: Plant Growth Simulator:** Implementing `grow()` and `age()` methods to simulate plant changes over time.
-* **Exercise 3: Plant Factory:** Streamlining the creation process by initializing the class directly with specific starting values.
-* **Exercise 4: Garden Security System:** Using encapsulation (protected attributes) and controlled getters/setters to prevent invalid data corruption.
-* **Exercise 5: Specialized Plant Types:** Using inheritance to create `Flower`, `Tree`, and `Vegetable` classes that extend the base `Plant` features using `super()`.
-* **Exercise 6: Garden Analytics:** Implementing static methods, class methods, and nested classes to track statistics across the ecosystem.
+## 📋 General Requirements
 
-## ⚙️ Requirements
-* Python 3.10+ must be used.
-* Code must respect `flake8` standards and include type hints verified by `mypy`.
+- **Python Version:** `3.10+`
+- **Linter:** `flake8` compliant
+- **Type Checking:** Full type annotations verified with `mypy`
+- **Naming Conventions:** `PascalCase` for classes, `snake_case` for functions and variables
+- **Entry Point:** Exercises use `if __name__ == "__main__":` blocks for execution and testing
+
+---
+
+## 📂 Project Structure & Exercises
+
+| Exercise | Directory & File | Key Concepts |
+| :--- | :--- | :--- |
+| **Ex0: Planting Your First Seed** | `ex0/ft_garden_intro.py` | Script entry point (`if __name__ == "__main__":`), variables, shebang (`#!`) |
+| **Ex1: Garden Data Organizer** | `ex1/ft_garden_data.py` | Basic `Plant` class, attributes (`name`, `height`, `age`), `show()` method |
+| **Ex2: Plant Growth Simulator** | `ex2/ft_plant_growth.py` | Object state mutation via `grow()` and `age()` methods over a 7-day simulation |
+| **Ex3: Plant Factory** | `ex3/ft_plant_factory.py` | Streamlined object instantiation and initialization (`__init__`) |
+| **Ex4: Garden Security System** | `ex4/ft_garden_security.py` | Encapsulation (protected attributes), getters/setters (`get_*`, `set_*`), validation |
+| **Ex5: Specialized Plant Types** | `ex5/ft_plant_types.py` | Inheritance (`Flower`, `Tree`, `Vegetable`), `super()`, method overriding |
+| **Ex6: Garden Analytics** | `ex6/ft_garden_analytics.py` | `@staticmethod`, `@classmethod`, multi-level inheritance (`Seed`), nested stats class |
+
+---
+
+## 🚀 Usage
+
+Run any exercise directly with Python 3:
+
+```bash
+python3 ex0/ft_garden_intro.py
+python3 ex1/ft_garden_data.py
+python3 ex2/ft_plant_growth.py
+python3 ex3/ft_plant_factory.py
+python3 ex4/ft_garden_security.py
+python3 ex5/ft_plant_types.py
+python3 ex6/ft_garden_analytics.py
+```
+
+Check code style and type hints:
+
+```bash
+flake8
+mypy .
+```

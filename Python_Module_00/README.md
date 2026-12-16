@@ -1,82 +1,52 @@
-# Code Cultivation - Object-Oriented Garden Systems
+This project has been created as part of the 42 curriculum by jmunoz-j.
 
-Welcome to **Code Cultivation**, the second Python module of the curriculum! Building upon the basics learned in the introductory project, this module introduces **Object-Oriented Programming (OOP)**, advanced data structures, inheritance, and encapsulation through the metaphor of managing a digital community garden ecosystem.
+<div align="right">
+  <strong>Languages:</strong>
+  <a href="README.md">English</a> ｜ 
+  <a href="README_es.md">Español</a>
+</div>
 
-## 📋 Table of Contents
+# Growing Code — Python Fundamentals Through Garden Data
 
-1. [About the Project](#-about-the-project)
-2. [General Rules & Requirements](#-general-rules--requirements)
-3. [Exercises Overview](#-exercises-overview)
-4. [What You Will Learn in Each Exercise](#-what-you-will-learn-in-each-exercise)
-5. [Compilation & Testing](#-compilation--testing)
+> **Summary:** Discover Python's fundamental syntax and semantics by analyzing community garden data. Learn expressions, variables, functions, control flow, recursion, and type annotations while contributing to sustainable community initiatives. *(Version 3.0)*
 
-## 🌿 About the Project
+---
 
-This project transitions procedural scripts into modular, scalable, and secure object-oriented systems. Throughout the exercises, you will model plants, simulate growth behaviors, implement factories, enforce data encapsulation, leverage inheritance, and analyze complex garden metrics using static and class methods.
+## 📋 General Requirements
 
-## ⚙️ General Rules & Requirements
+- **Python Version:** `3.10+`
+- **Linter:** `flake8` compliant
+- **Function-Only Files:** Each file must contain **only** the requested function (no `if __name__ == "__main__":` blocks or top-level calls)
+- **Type Checking:** Type hints are optional in exercises 0–6 and **required** in exercise 7 (`mypy`)
 
-* **Language:** Python 3.10+
-* **Linter Standards:** Must strictly respect `flake8` guidelines.
-* **Type Hints:** All functions and methods must include type hints and pass `mypy` validation.
-* **Directory Structure:** Each exercise must be isolated in its respective directory (`ex0/` to `ex6/`).
-* **Naming Conventions:**
-  * Classes in `PascalCase`
-  * Functions and variables in `snake_case`
+---
 
-## 📂 Exercises Overview
+## 📂 Project Structure & Exercises
 
-| Exercise | Directory & File | Core Concept |
+| Exercise | Directory & File | Key Concepts |
 | :--- | :--- | :--- |
-| **Ex 0** | `ex0/ft_garden_intro.py` | Program execution structure and `if __name__ == "__main__":` pattern. |
-| **Ex 1** | `ex1/ft_garden_data.py` | Introduction to Classes (`Plant`) and basic instantiation with a `show()` method. |
-| **Ex 2** | `ex2/ft_plant_growth.py` | Instance methods (`grow()`, `age()`) to simulate multi-day state changes. |
-| **Ex 3** | `ex3/ft_plant_factory.py` | Constructors (`__init__`) for streamlined and immediate object initialization. |
-| **Ex 4** | `ex4/ft_garden_security.py` | Encapsulation, protected attributes (`_attribute`), and data validation getters/setters. |
-| **Ex 5** | `ex5/ft_plant_types.py` | Inheritance (`super()`) and specialized plant types (`Flower`, `Tree`, `Vegetable`). |
-| **Ex 6** | `ex6/ft_garden_analytics.py` | Advanced OOP features: static/class methods, nested statistical classes, and inheritance chains. |
+| **Ex0: Hello Garden** | `ex0/ft_hello_garden.py` | Basic function definition and `print()` output |
+| **Ex1: Garden Name** | `ex1/ft_garden_name.py` | Reading user input (`input()`) and formatted output |
+| **Ex2: Garden Plot Area** | `ex2/ft_plot_area.py` | Integer conversion (`int()`), arithmetic expressions |
+| **Ex3: Harvest Total** | `ex3/ft_harvest_total.py` | Variables and summing multiple inputs |
+| **Ex4: Plant Age Check** | `ex4/ft_plant_age.py` | Conditional branching (`if`/`else`) |
+| **Ex5: Water Reminder** | `ex5/ft_water_reminder.py` | Threshold comparisons and control flow |
+| **Ex6: Count to Harvest** | `ex6/ft_count_harvest_iterative.py`, `ex6/ft_count_harvest_recursive.py` | Loops (`range()`) vs. recursion with helper functions |
+| **Ex7: Seed Inventory** | `ex7/ft_seed_inventory.py` | String methods, unit handling, and `mypy` type annotations |
 
-## 📚 What You Will Learn in Each Exercise
+---
 
-* **`Exercise 0: ft_garden_intro`**
-  * **Concepts:** Basic program structure, script execution flow, and the `if __name__ == "__main__":` pattern.
-  * **Goal:** Understand how Python scripts start and how to separate test code from module definitions.
+## 🚀 Usage
 
-* **`Exercise 1: ft_garden_data`**
-  * **Concepts:** Introduction to Classes and Objects (OOP basics), instantiation, attributes, and instance methods (`show()`).
-  * **Goal:** Transition from handling isolated variables to modeling real-world entities using a blueprint (`Plant` class).
-
-* **`Exercise 2: ft_plant_growth`**
-  * **Concepts:** State mutation, object behaviors (methods that modify internal state), loops (`range()`), and rounding (`round()`).
-  * **Goal:** Give objects dynamic behaviors so they can evolve and change over time (e.g., growing and aging).
-
-* **`Exercise 3: ft_plant_factory`**
-  * **Concepts:** Constructors (`__init__`), object initialization parameters, and batch object creation.
-  * **Goal:** Streamline the instantiation process so objects are fully initialized and ready to use immediately upon creation.
-
-* **`Exercise 4: ft_garden_security`**
-  * **Concepts:** Encapsulation, data protection, getters/setters, and validation logic.
-  * **Goal:** Safeguard object data integrity by preventing invalid states (like negative heights or ages) using controlled access conventions.
-
-* **`Exercise 5: ft_plant_types`**
-  * **Concepts:** Inheritance, method overriding, and the `super()` function.
-  * **Goal:** Create specialized subclasses (`Flower`, `Tree`, `Vegetable`) that inherit common features from a parent `Plant` class while adding unique attributes and behaviors.
-
-* **`Exercise 6: ft_garden_analytics`**
-  * **Concepts:** Advanced OOP features including static methods (`@staticmethod`), class methods (`@classmethod`), nested/inner classes, and complex inheritance.
-  * **Goal:** Build a robust, enterprise-grade system that brings together all learned patterns to track internal statistics, manage anonymous instances, and analyze complex data relationships.
-
-## 🧪 Compilation & Testing
-
-To test your code locally while adhering to style and type standards, use the following terminal commands:
+Functions can be tested interactively in Python or using the provided `main.py` helper script (in the same directory as the exercise files):
 
 ```bash
-# Run a specific exercise
-python3 ex0/ft_garden_intro.py
+python3 main.py
+```
 
-# Check style guidelines with flake8
-flake8 ex1/ft_garden_data.py
+Check code style and type hints:
 
-# Validate type hints with mypy
-mypy --strict ex7/ft_seed_inventory.py
+```bash
+flake8
+mypy ex7/ft_seed_inventory.py
 ```
